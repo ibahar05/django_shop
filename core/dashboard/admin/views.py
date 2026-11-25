@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView, UpdateView, ListView
+from django.views.generic import TemplateView, UpdateView, ListView,DeleteView, CreateView
 from accounts.models import UserType
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -13,6 +13,7 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.core.exceptions import FieldError
 from shop.models import ProductModel, ProductCategoryModel
+from .forms import AdminProductForm
 
 class AdminDashboardHomeView(LoginRequiredMixin,HasAdminAccessPermission,TemplateView):
     template_name = "dashboard/admin/home.html"
@@ -87,7 +88,39 @@ class AdminProductListView(LoginRequiredMixin,HasAdminAccessPermission,ListView)
             context["total_items"] = self.get_queryset().count()
             context["categories"] = ProductCategoryModel.objects.all()
             return context
+
+#---------------------------------------------------------------------------------------------------------
     
+class AdminProductEditView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,UpdateView):
+    template_name = "dashboard/admin/products/product-edit.html"
+    queryset = ProductModel.objects.all()
+    form_class = AdminProductForm
+    success_message = "ویرایش محصول با موفقیت انجام شد."
+
+    def get_success_url(self):
+        return reverse_lazy("dashboard:admin:product-edit",kwargs={"pk":self.object.pk})
+
+#----------------------------------------------------------------------------------------------------------
+
+class AdminProductDeleteView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,DeleteView):
+    template_name = "dashboard/admin/products/product-delete.html"
+    queryset = ProductModel.objects.all()
+    success_message = "حذف محصول با موفقیت انجام شد."
+    success_url = reverse_lazy("dashboard:admin:product-list")
+
+class AdminProductCreateView(LoginRequiredMixin,HasAdminAccessPermission,SuccessMessageMixin,CreateView):
+    model = ProductModel
+    template_name = "dashboard/admin/products/product-create.html"
+    form_class = AdminProductForm
+    success_url = reverse_lazy("dashboard:admin:product-list")
+    success_message = "محصول با موفقیت ساخته شد."
+
+
+
+
+    
+
+
     
 
 

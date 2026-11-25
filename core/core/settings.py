@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "cart",
     "rest_framework",
     "mail_templated",
+    "ckeditor",
     "drf_yasg",
     "corsheaders",
 ]
@@ -181,3 +182,4 @@ FRONTEND_URL = "http://localhost:5173"
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
+

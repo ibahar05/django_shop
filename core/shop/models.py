@@ -1,5 +1,6 @@
 from django.db import models
 from decimal import Decimal
+from ckeditor.fields import RichTextField
 
 
 class ProductStatusType(models.IntegerChoices):
@@ -25,7 +26,7 @@ class ProductModel(models.Model):
     image = models.ImageField(
         default="/default/product-image.png", upload_to="product/img/"
     )
-    description = models.TextField()
+    description = RichTextField()
     stock = models.PositiveIntegerField(default=0)
     status = models.IntegerField(
         choices=ProductStatusType.choices, default=ProductStatusType.draft.value

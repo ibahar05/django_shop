@@ -20,7 +20,7 @@
     <div class="card-header border-bottom">
         <div class="d-flex justify-content-between align-items-center">
             <h5 class="">لیست محصولات</h5>
-            <a class="btn btn-primary" href="./admin-account-add-product.html">اضافه کردن</a>
+            <a class="btn btn-primary" href="{% url 'dashboard:admin:product-create' %}">اضافه کردن</a>
         </div>
     </div>
     <!-- End Header -->
@@ -35,7 +35,6 @@
                 <div class="col-md-3 py-1">
                     <input type="text" class="form-control form-control-sm" placeholder="جستو جوی کالا" name="q"
                         id="search-query-filter">
-
                 </div>
                 <!-- End Input Card -->
                 <div class="col-md-3 py-1">
@@ -106,13 +105,18 @@
                             </td>
                             <td>{{ object.discount_percent}}</td>
                             <td>
-                                <a class="btn btn-sm btn-icon btn-ghost-secondary"
-                                    href="./admin-account-products-single.html"><i class="bi-pencil-square"></i></a>
-
-                                {% if object.is_published %}
-                                <a class="btn btn-sm btn-icon btn-ghost-primary" target="_blank"
-                                    href="{% url 'shop:product-detail' slug=object.slug %}"><i class="bi-eye"></i></a>
-                                {% endif %}
+                                <div class="d-flex gap-1">
+                                    <a class="btn btn-sm btn-icon btn-ghost-secondary"
+                                        href="{% url 'dashboard:admin:product-edit' pk=object.pk %}">
+                                        <i class="bi-pencil-square"></i>
+                                    </a>
+                                    {% if object.is_published %}
+                                    <a class="btn btn-sm btn-icon btn-ghost-primary" target="_blank"
+                                        href="{% url 'shop:product-detail' slug=object.slug %}">
+                                        <i class="bi-eye"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}
@@ -126,16 +130,12 @@
                     <div>
                         {{total_items}} محصول
                     </div>
-
-
                 </div>
             </div>
 
             <!-- Pagination -->
-
             <div class="row pt-5 mt-3">
                 {% if page_obj.has_other_pages %}
-                <!-- Pagination -->
                 <nav aria-label="Page navigation">
                     <ul class="pagination justify-content-center">
                         {% if page_obj.has_previous %}
@@ -148,37 +148,33 @@
                             </button>
                         </li>
                         {% endif %}
-                        {{page_obj.page_range}}
+
                         {% for i in page_obj.paginator.page_range %}
-                        {% if page_obj.number == i %}
-                        <li class="page-item active"><a class="page-link">{{ i }}</a></li>
-                        {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %} <li class="page-item">
-                            <button class="page-link" onclick="changePage(`{{i}}`)">{{ i }}</button></li>
-
-                            {% endif %}
-
-                            {% endfor %}
-
-
-                            {% if page_obj.has_next %}
+                            {% if page_obj.number == i %}
+                            <li class="page-item active"><a class="page-link">{{ i }}</a></li>
+                            {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
                             <li class="page-item">
-                                <button class="page-link" onclick="changePage(`{{ page_obj.next_page_number }}`)"
-                                    aria-label="Previous">
-                                    <span aria-hidden="true">
-                                        <i class="bi-chevron-double-left small"></i>
-                                    </span>
-                                </button>
+                                <button class="page-link" onclick="changePage(`{{i}}`)">{{ i }}</button>
                             </li>
                             {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <button class="page-link" onclick="changePage(`{{ page_obj.next_page_number }}`)"
+                                aria-label="Next">
+                                <span aria-hidden="true">
+                                    <i class="bi-chevron-double-left small"></i>
+                                </span>
+                            </button>
+                        </li>
+                        {% endif %}
 
                     </ul>
                 </nav>
                 {% endif %}
-                <!-- End Pagination -->
             </div>
             <!-- End Pagination -->
-
-
 
         </div>
         <!-- End Row -->
@@ -202,7 +198,6 @@
     $("#category-id-filter").val(current_url_params.get("category_id") || "")
   });
 
-
   $("#page-size-filter").change(function(){
     let current_url_params = new URLSearchParams(window.location.search)
     var selectedOption = $(this).val();
@@ -218,7 +213,6 @@
     let new_url = window.location.pathname + "?" + current_url_params.toString()
     window.location.href = new_url
   });
-
 </script>
 <script>
   function changePage(page_number){
@@ -226,8 +220,6 @@
     current_url_params.set("page",page_number)
     let new_url = window.location.pathname + "?" + current_url_params.toString()
     window.location.href = new_url
-
-
   }
 </script>
 <script>

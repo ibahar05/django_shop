@@ -127,7 +127,7 @@
 
                   <div class="d-grid">
                     {% if request.user.is_authenticated %}
-                    <a class="btn btn-primary btn-lg" href="/checkout.html">ثبت سفارش</a>
+                    <a class="btn btn-primary btn-lg" href="{% url 'order:checkout' %}">ثبت سفارش</a>
                     {% else %}
                     <a class="btn btn-primary btn-lg" href="{% url 'accounts:login' %}?next={% url 'cart:cart-summary' %}">ثبت سفارش</a>
                     {% endif %}

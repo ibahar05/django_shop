@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "dashboard",
     "shop",
     "cart",
+    "order",
     "rest_framework",
     "mail_templated",
     "ckeditor",

@@ -13,6 +13,8 @@ class SessionAddProductView(View):
 
         cart = CartSession(request.session, request.user)
         cart.add_product(product_id)
+        if request.user.is_authenticated:
+            cart.merge_cart_session_in_db(request.user)
         return JsonResponse({
             "cart": cart.get_cart_dict(),
             "total_quantity": cart.get_total_quantity(),
@@ -32,6 +34,8 @@ class SessionUpdateProductQuantityView(View):
             cart.update_product_quantity(product_id, quantity)
         else:
             cart.remove_product(product_id)
+        if request.user.is_authenticated:
+            cart.merge_cart_session_in_db(request.user)
         return JsonResponse({
             "cart": cart.get_cart_dict(),
             "total_quantity": cart.get_total_quantity(),
@@ -47,6 +51,8 @@ class SessionRemoveProductView(View):
 
         cart = CartSession(request.session, request.user)
         cart.remove_product(product_id)
+        if request.user.is_authenticated:
+            cart.merge_cart_session_in_db(request.user)
         return JsonResponse({
             "cart": cart.get_cart_dict(),
             "total_quantity": cart.get_total_quantity(),

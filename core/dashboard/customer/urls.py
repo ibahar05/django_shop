@@ -9,4 +9,9 @@ urlpatterns = [
     path("profile-edit/", views.CustomerProfileEditView.as_view(), name="profile-edit"),
     path("profile-edit/image/", views.CustomerProfileImageEditView.as_view(), name="profile-image-edit"),
 
+    path("adress/list/",views.CustomerAddressListView.as_view(),name="address-list"),
+    path("adress/create/",views.CustomerAddressCreateView.as_view(),name="address-create"),
+    path("adress/<int:pk>/edit/",views.CustomerAddressEditView.as_view(),name="address-edit"),
+    path("adress/<int:pk>/delete/",views.CustomerAddressDeleteView.as_view(),name="address-delete")
+
 ]
